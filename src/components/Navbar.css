@@ -1,0 +1,37 @@
+.nb-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,13,20,0.8);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+}
+
+.nb-inner {
+  max-width: 1280px; margin: 0 auto;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nb-logo { display: flex; align-items: center; gap: 10px; }
+
+.nb-logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: white;
+  box-shadow: 0 0 16px var(--purple-glow);
+}
+
+.nb-logo-text {
+  font-size: 18px; font-weight: 700; color: var(--white); letter-spacing: -0.3px;
+}
+
+.nb-links { display: flex; gap: 32px; }
+.nb-links a { font-size: 14px; font-weight: 500; color: var(--gray-light); transition: color 0.2s; }
+.nb-links a:hover { color: var(--white); }
+
+.nb-actions { display: flex; align-items: center; gap: 10px; }
+
+.nb-signin { font-size: 14px; font-weight: 500; color: var(--gray-light); padding: 8px 12px; transition: color 0.2s; }
+.nb-signin:hover { color: var(--white); }

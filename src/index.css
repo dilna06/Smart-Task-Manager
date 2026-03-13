@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+:root {
+  --bg: #0D0D14;
+  --bg-2: #12121C;
+  --bg-3: #17172A;
+  --bg-4: #1E1E35;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+
+  --pink: #FF4D8D;
+  --pink-dim: rgba(255,77,141,0.12);
+  --pink-glow: rgba(255,77,141,0.4);
+
+  --purple: #9B5CFF;
+  --purple-dim: rgba(155,92,255,0.12);
+  --purple-glow: rgba(155,92,255,0.4);
+
+  --green: #00E5A0;
+  --green-dim: rgba(0,229,160,0.1);
+  --green-glow: rgba(0,229,160,0.35);
+
+  --blue: #4D9EFF;
+  --blue-dim: rgba(77,158,255,0.1);
+  --blue-glow: rgba(77,158,255,0.35);
+
+  --white: #EEF0FF;
+  --gray: #5A5A7A;
+  --gray-light: #9090B0;
+  --border: rgba(255,255,255,0.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Ambient background mesh */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(77,158,255,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 100%, rgba(155,92,255,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(255,77,141,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: 'Space Grotesk', sans-serif; }
+input, textarea, select { font-family: 'Space Grotesk', sans-serif; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  transition: all 0.25s;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 28px var(--pink-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  padding: 11px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid var(--glass-border);
+  transition: all 0.25s;
+  display: inline-block;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+.btn-outline:hover {
+  border-color: rgba(155,92,255,0.4);
+  background: var(--purple-dim);
+  box-shadow: 0 4px 16px var(--purple-dim);
+}
+
+.btn-ghost {
+  background: var(--glass);
+  color: var(--gray-light);
+  padding: 11px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+  display: inline-block;
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--glass-border); color: var(--white); }
+
+/* Tags */
+.tag { padding: 5px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; display: inline-block; }
+.tag-pink { background: var(--pink-dim); color: var(--pink); border: 1px solid rgba(255,77,141,0.25); }
+.tag-purple { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(155,92,255,0.25); }
+.tag-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,229,160,0.25); }
+.tag-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(77,158,255,0.25); }
+
+/* Glass card */
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius);
+}
+
+/* Text helpers */
+.pink-text { color: var(--pink); }
+.purple-text { color: var(--purple); }
+.green-text { color: var(--green); }
+.blue-text { color: var(--blue); }
+.mono { font-family: 'Space Mono', monospace; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
